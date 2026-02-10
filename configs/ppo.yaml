@@ -1,0 +1,81 @@
+# PPO configuration for RL Healthcare project
+name: "healthcare_rl_ppo"
+description: "PPO for Healthcare Decision Making"
+tags: ["healthcare", "rl", "ppo", "policy-gradient"]
+
+# Random seed for reproducibility
+seed: 42
+
+# Training configuration
+training:
+  algorithm: "ppo"
+  total_timesteps: 200000
+  learning_rate: 0.0003
+  batch_size: 64
+  buffer_size: 2048
+  
+  # Algorithm specific
+  gamma: 0.99
+  tau: 0.005
+  target_update_interval: 1
+  
+  # Exploration
+  exploration_fraction: 0.1
+  exploration_initial_eps: 1.0
+  exploration_final_eps: 0.05
+  
+  # Evaluation
+  eval_freq: 10000
+  n_eval_episodes: 10
+  eval_deterministic: true
+  
+  # Logging
+  log_interval: 1000
+  save_freq: 50000
+  tensorboard_log: null
+  wandb_project: "rl-healthcare-ppo"
+
+# Environment configuration
+environment:
+  env_id: "HealthcareTreatment-v1"
+  n_envs: 1
+  max_episode_steps: 1000
+  
+  # State and action spaces
+  state_dim: 11
+  action_dim: 5
+  
+  # Healthcare specific
+  patient_types: ["mild", "moderate", "severe"]
+  treatment_options: ["medication", "therapy", "surgery", "monitoring", "discharge"]
+  
+  # Safety constraints
+  max_cost_per_episode: 100.0
+  min_success_rate: 0.8
+  
+  # Reward shaping
+  reward_scale: 1.0
+  cost_scale: 1.0
+
+# Model configuration
+model:
+  # Network architecture
+  hidden_sizes: [256, 256]
+  activation: "relu"
+  dropout_rate: 0.1
+  
+  # Device
+  device: "auto"  # auto, cpu, cuda, mps
+  
+  # Initialization
+  weight_init: "xavier_uniform"
+  bias_init: "zeros"
+
+# Paths
+log_dir: "./logs"
+checkpoint_dir: "./checkpoints"
+data_dir: "./data"
+
+# Reproducibility
+deterministic: true
+benchmark: false
